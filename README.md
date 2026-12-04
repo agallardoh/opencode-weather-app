@@ -23,11 +23,17 @@ https://geocoding-api.open-meteo.com/v1/search?name=Ottawa&count=1&language=es&f
 https://api.open-meteo.com/v1/forecast?latitude=45.41117&longitude=-75.69812&current=temperature_2m
 ```
 
-## Inicializar proyecto
+## Ejecutar y compilar
 
 ```bash
-bun init
+bun install --frozen-lockfile
+bun dev
+bun run build
 ```
+
+El ejecutable se genera en `dist/weather` (`dist/weather.exe` en Windows) y no requiere Bun. Necesita conexión a Internet para buscar ciudades y consultar temperaturas.
+
+La primera ciudad guardada queda como default. Si la eliminas, la primera restante pasa a ser la default. Las ciudades y la unidad (°C o °F) se conservan en `.weather-cli/ajustes.json` dentro de tu carpeta de usuario.
 
 ### Ejemplo del menú
 Esta es la apariencia que deseamos crear

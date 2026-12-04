@@ -6,6 +6,10 @@ out
 dist
 *.tgz
 
+
+# build
+weather
+
 # code coverage
 coverage
 *.lcov
