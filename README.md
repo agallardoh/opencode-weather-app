@@ -26,6 +26,8 @@ https://api.open-meteo.com/v1/forecast?latitude=45.41117&longitude=-75.69812&cur
 
 ## Ejecutar y compilar
 
+El punto de entrada de la CLI es `src/index.ts`.
+
 ```bash
 bun install --frozen-lockfile
 bun dev
