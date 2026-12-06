@@ -7,6 +7,12 @@ import { isCity, label, searchCity, symbol, temperature, type City, type Unit } 
 type Settings = { cities: City[]; defaultId: number | null; unit: Unit };
 const file = join(homedir(), ".weather-cli", "ajustes.json");
 const message = (e: unknown) => e instanceof Error ? e.message : String(e);
+const colors = { menu: 36, temperature: 33, success: 32, error: 31 } as const;
+function color(role: keyof typeof colors, text: string, stream = process.stdout as NodeJS.WriteStream) {
+  return stream.isTTY && !process.env.NO_COLOR && process.env.TERM !== "dumb"
+    ? `\x1b[${colors[role]}m${text}\x1b[0m`
+    : text;
+}
 
 async function load(): Promise<Settings> {
   try {
@@ -43,7 +49,7 @@ async function main() {
     return line.value.trim();
   }
   async function pick() {
-    settings.cities.forEach((c, i) => console.log(`  ${i + 1}. ${label(c)}${c.id === settings.defaultId ? " (default)" : ""}`));
+    settings.cities.forEach((c, i) => console.log(color("menu", `  ${i + 1}. ${label(c)}${c.id === settings.defaultId ? " (default)" : ""}`)));
     const input = await ask("Selecciona una ciudad (0 para volver): ");
     if (input === "0") return;
     const city = /^\d+$/.test(input) && settings.cities[Number(input) - 1];
@@ -53,7 +59,7 @@ async function main() {
   try {
     while (true) {
       const { cities, defaultId, unit } = settings;
-      console.log(`
+      console.log(color("menu", `
 ════════════════════════════════════════
          WEATHER CLI
 ════════════════════════════════════════
@@ -64,7 +70,7 @@ async function main() {
   5. Establecer ciudad default
   8. Ajustes (${symbol(unit)})
   9. Salir
-════════════════════════════════════════`);
+════════════════════════════════════════`));
       try {
         const option = await ask("  Selecciona una opción: ");
         if (option === "9") return;
@@ -76,8 +82,8 @@ async function main() {
           case "1":
           case "2":
             for (const c of option === "1" ? cities.filter(c => c.id === defaultId) : cities) {
-              try { console.log(`${label(c)}: ${await temperature(c, unit)}`); }
-              catch (e) { console.log(`${label(c)}: ${message(e)}`); }
+              try { console.log(`${label(c)}: ${color("temperature", await temperature(c, unit))}`); }
+              catch (e) { console.log(`${label(c)}: ${color("error", message(e))}`); }
             }
             break;
           case "3": {
@@ -88,7 +94,7 @@ async function main() {
             if (cities.some(c => c.id === city.id)) throw new Error(`${label(city)} ya está guardada.`);
             if (["s", "sí", "si"].includes((await ask(`¿Guardar ${label(city)}? [s/N]: `)).toLowerCase())) {
               await save({ ...settings, cities: [...cities, city], defaultId: defaultId ?? city.id });
-              console.log(defaultId === null ? "Ciudad guardada como default." : "Ciudad guardada.");
+              console.log(color("success", defaultId === null ? "Ciudad guardada como default." : "Ciudad guardada."));
             }
             break;
           }
@@ -98,12 +104,12 @@ async function main() {
             if (!city) break;
             if (option === "5") {
               await save({ ...settings, defaultId: city.id });
-              console.log(`Ciudad default: ${label(city)}.`);
+              console.log(color("success", `Ciudad default: ${label(city)}.`));
             } else {
               const remaining = cities.filter(c => c.id !== city.id);
               await save({ ...settings, cities: remaining,
                 defaultId: defaultId === city.id ? remaining[0]?.id ?? null : defaultId });
-              console.log(`Ciudad eliminada: ${label(city)}.`);
+              console.log(color("success", `Ciudad eliminada: ${label(city)}.`));
             }
             break;
           }
@@ -114,14 +120,14 @@ async function main() {
             await save({ ...settings, unit: choice === "1" ? "celsius" : "fahrenheit" });
             break;
           }
-          default: console.log("Opción no válida.");
+          default: console.log(color("error", "Opción no válida."));
         }
       } catch (e) {
         if (e === eof) return;
-        console.log(message(e));
+        console.log(color("error", message(e)));
       }
     }
   } finally { rl.close(); }
 }
 
-main().catch(e => { console.error(message(e)); process.exitCode = 1; });
+main().catch(e => { console.error(color("error", message(e), process.stderr)); process.exitCode = 1; });
