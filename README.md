@@ -7,6 +7,7 @@ El objetivo de esta aplicación es que creemos una aplicación de consola que pi
 - Ingresar el nombre de una ciudad.
 - Guardar la ciudad por defecto.
 - Registrar varias otras ciudades para buscar el clima en esas otras ciudades.
+- Consultar el pronóstico de una ciudad guardada para hoy y los seis días siguientes, según su hora local. Cada fecha muestra el estado del tiempo y las temperaturas mínima y máxima en la unidad configurada.
 
 ## Stack
 
@@ -47,6 +48,7 @@ Esta es la apariencia que deseamos crear
   3. Buscar y agregar ciudad
   4. Eliminar ciudad
   5. Establecer ciudad default
+  6. Pronóstico de 7 días
   8. Ajustes (°C)
   9. Salir
 ════════════════════════════════════════

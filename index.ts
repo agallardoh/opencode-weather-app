@@ -2,7 +2,7 @@ import { createInterface } from "node:readline";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
-import { isCity, label, searchCity, symbol, temperature, type City, type Unit } from "./weather";
+import { isCity, label, searchCity, symbol, temperature, weeklyForecast, type City, type Unit } from "./weather";
 
 type Settings = { cities: City[]; defaultId: number | null; unit: Unit };
 const file = join(homedir(), ".weather-cli", "ajustes.json");
@@ -68,13 +68,14 @@ async function main() {
   3. Buscar y agregar ciudad
   4. Eliminar ciudad
   5. Establecer ciudad default
+  6. Pronóstico de 7 días
   8. Ajustes (${symbol(unit)})
   9. Salir
 ════════════════════════════════════════`));
       try {
         const option = await ask("  Selecciona una opción: ");
         if (option === "9") return;
-        if (["1", "2", "4", "5"].includes(option) && !cities.length) {
+        if (["1", "2", "4", "5", "6"].includes(option) && !cities.length) {
           console.log(empty);
           continue;
         }
@@ -111,6 +112,14 @@ async function main() {
                 defaultId: defaultId === city.id ? remaining[0]?.id ?? null : defaultId });
               console.log(color("success", `Ciudad eliminada: ${label(city)}.`));
             }
+            break;
+          }
+          case "6": {
+            const city = await pick();
+            if (!city) break;
+            const days = await weeklyForecast(city, unit);
+            console.log(`Pronóstico de 7 días: ${label(city)}`);
+            for (const day of days) console.log(day);
             break;
           }
           case "8": {
