@@ -1,7 +1,7 @@
 import { afterEach, expect, mock, spyOn, test } from "bun:test";
-import { searchCity } from "../src/api/geocoding";
-import { temperature, weeklyForecast } from "../src/api/weather";
-import { daily, madrid } from "./fixtures/data";
+import { searchCity } from "../../src/api/geocoding";
+import { temperature, weeklyForecast } from "../../src/api/weather";
+import { daily, madrid } from "../fixtures/data";
 
 afterEach(() => mock.restore());
 

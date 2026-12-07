@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { formatDay, formatTemperature, label } from "../src/utils/format";
-import { madrid } from "./fixtures/data";
+import { formatDay, formatTemperature, label } from "../../src/utils/format";
+import { madrid } from "../fixtures/data";
 
 test("la etiqueta omite el separador cuando falta el país", () => {
   expect(label(madrid)).toBe("Madrid, España");
