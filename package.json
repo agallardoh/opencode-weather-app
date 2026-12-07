@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "bun run src/index.ts",
     "typecheck": "bun check",
-    "build": "bun build --compile src/index.ts --outfile dist/weather"
+    "test": "bun test ./tests",
+    "build": "bun run test && bun build --compile src/index.ts --outfile dist/weather"
   },
   "devDependencies": {
     "@types/bun": "latest"

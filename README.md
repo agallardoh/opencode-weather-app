@@ -31,8 +31,11 @@ El punto de entrada de la CLI es `src/index.ts`.
 ```bash
 bun install --frozen-lockfile
 bun dev
+bun run test
 bun run build
 ```
+
+`bun run test` ejecuta las pruebas de `tests/` con `bun:test`, sin conexión a Internet y con ajustes temporales. `bun run build` ejecuta primero esas mismas pruebas: si alguna falla, se detiene antes de compilar.
 
 El ejecutable se genera en `dist/weather` (`dist/weather.exe` en Windows) y no requiere Bun. Necesita conexión a Internet para buscar ciudades y consultar temperaturas.
 
